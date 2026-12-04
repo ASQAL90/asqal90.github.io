@@ -26,6 +26,7 @@
 <meta name="twitter:description" content="Pungkas untuk fokus, Ayo Jama'ah! pengingat sholat, dan TileKeeper penata jendela.">
 <meta name="twitter:image" content="https://asqal90.github.io/og-image.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e9f6e'/><text x='50' y='68' font-size='52' font-family='system-ui' font-weight='700' fill='white' text-anchor='middle'>A</text></svg>">
+<link rel="preload" as="image" href="img/pungkas-poster.webp" type="image/webp" fetchpriority="high">
 <style>
   :root {
     color-scheme: light dark;
@@ -71,7 +72,7 @@
   article h2 { font-size: 1.45rem; margin: 0 0 4px; letter-spacing: -.01em; }
   .role { color: var(--section); font-size: .9rem; font-weight: 600; margin: 0 0 16px; }
   article p { margin: 0 0 14px; }
-  article img, article video { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--border); margin: 18px 0 20px; background: var(--card); }
+  article img, article video { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--border); margin: 18px 0 20px; background: var(--card); }
   article .links { margin-top: 18px; }
 
   .contact { margin-top: 56px; border-top: 1px solid var(--border); padding-top: 32px; }
@@ -186,7 +187,9 @@
   <article class="pungkas">
     <h2>Pungkas</h2>
     <p class="role">Papan fokus: tulis delapan tugas, kerjakan satu per satu</p>
-    <video src="https://github.com/ASQAL90/Pungkas/releases/download/v0.1.0/pungkas-0.1.0-demo.mp4" poster="https://asqal90.github.io/Pungkas/shots/papan.webp" width="1280" height="720" controls preload="metadata" muted playsinline></video>
+    <video src="https://github.com/ASQAL90/Pungkas/releases/download/v0.1.0/pungkas-0.1.0-demo.mp4" poster="img/pungkas-poster.webp" width="1280" height="720" controls preload="none" muted playsinline>
+      <track kind="captions" src="captions/pungkas-demo-id.vtt" srclang="id" label="Bahasa Indonesia" default>
+    </video>
     <p>Ceritanya bukan cuma soal saya. Di sekitar saya, rekan-rekan sering bingung saat tugas datang berbarengan. Semua terasa penting dan mendesak, ujung-ujungnya nggak ada yang selesai. Manusia juga nggak bisa multitasking; yang ada cuma pindah-pindah dan kehilangan fokus.</p>
     <p>Pungkas jadi wadah cara saya membagi tugas: matriks Eisenhower untuk memilah prioritas, Pomodoro untuk fokus satu tugas sampai selesai, dan memecah pekerjaan besar jadi bagian kecil. Selama timer jalan, mode Jangan Ganggu Windows menyala otomatis supaya notifikasi nggak memecah perhatian. Delapan catatan tempel, empat kotak prioritas, satu timer — selesai satu, lanjut satu.</p>
     <div class="links">
@@ -199,7 +202,7 @@
   <article class="prayer">
     <h2>Ayo Jama'ah!</h2>
     <p class="role">Pengingat sholat yang benar-benar menghentikan pekerjaan</p>
-    <img src="https://asqal90.github.io/PrayerAutomation/screenshot-main.png" alt="Jadwal sholat harian di Ayo Jama'ah!" width="1462" height="1015" loading="lazy" decoding="async">
+    <img src="img/prayer-main-820.webp" srcset="img/prayer-main-820.webp 820w, img/prayer-main-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 820px" alt="Jadwal sholat harian di Ayo Jama'ah!" width="820" height="569" loading="lazy" decoding="async">
     <p>Saya sering menunda sholat karena masih mengerjakan sesuatu. Aplikasi pengingat sholat yang saya coba cuma membunyikan adzan, dan itu gampang diabaikan. Yang saya butuhkan dipaksa berhenti.</p>
     <p>Jadi saya buat sendiri. Ada pengingat teks sebelum waktu sholat, lalu layar Windows dikunci sebentar sampai saya benar-benar berhenti dan berangkat. Di dalamnya juga ada kalender Masehi dan Hijriyah, widget desktop, pemilih lokasi lewat peta, dan jadwal yang dihitung di komputer sendiri tanpa internet.</p>
     <div class="links">
