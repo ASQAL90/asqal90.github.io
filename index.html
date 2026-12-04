@@ -26,8 +26,8 @@
 <meta name="twitter:image" content="https://asqal90.github.io/og-image.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e9f6e'/><text x='50' y='68' font-size='52' font-family='system-ui' font-weight='700' fill='white' text-anchor='middle'>A</text></svg>">
 <style>
-  :root { color-scheme: light dark; --bg:#0b1220; --card:#121d33; --fg:#e9eefb; --muted:#a2b2cd; --accent:#0e9f6e; --border:#233350; }
-  @media (prefers-color-scheme: light) { :root { --bg:#f5f8fc; --card:#ffffff; --fg:#0d1a2b; --muted:#4e6076; --border:#dbe4f0; } }
+  :root { color-scheme: light dark; --bg:#0b1220; --card:#121d33; --fg:#e9eefb; --muted:#a2b2cd; --accent:#0e9f6e; --link:#0e9f6e; --btn:#0a6b4a; --border:#233350; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f5f8fc; --card:#ffffff; --fg:#0d1a2b; --muted:#4e6076; --border:#dbe4f0; --link:#0a6b4a; --btn:#0a6b4a; } }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--fg); line-height:1.7; }
   .wrap { max-width: 820px; margin: 0 auto; padding: 56px 20px 64px; }
@@ -35,7 +35,7 @@
   .intro { color: var(--muted); margin: 0 0 22px; font-size: 1.05rem; }
   .btn { display: inline-block; padding: 9px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .93rem; border: 1px solid var(--border); color: var(--fg); background: var(--card); }
   .btn:hover { border-color: var(--accent); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary { background: var(--btn); border-color: var(--btn); color: #fff; }
   .links { display: flex; gap: 10px; flex-wrap: wrap; }
 
   article { margin-top: 56px; border-top: 1px solid var(--border); padding-top: 32px; }
@@ -49,7 +49,7 @@
   .contact h2 { font-size: 1.45rem; margin: 0 0 6px; letter-spacing: -.01em; }
   .contact p { margin: 0 0 16px; color: var(--muted); }
   footer { margin-top: 56px; border-top: 1px solid var(--border); padding-top: 24px; color: var(--muted); font-size: .9rem; }
-  a { color: var(--accent); }
+  a { color: var(--link); }
 </style>
 <script type="application/ld+json">
 {
@@ -92,7 +92,7 @@
             "softwareVersion": "0.1.2",
             "inLanguage": "id-ID",
             "downloadUrl": "https://github.com/asqal90/Pungkas/releases/latest",
-            "screenshot": "https://asqal90.github.io/Pungkas/shots/papan.jpg",
+            "screenshot": "https://asqal90.github.io/Pungkas/shots/papan.webp",
             "license": "https://github.com/asqal90/Pungkas/blob/main/LICENSE",
             "offers": { "@type": "Offer", "price": 0, "priceCurrency": "IDR" },
             "author": { "@id": "https://asqal90.github.io/#person" }
@@ -155,7 +155,7 @@
   <article>
     <h2>Pungkas</h2>
     <p class="role">Papan fokus: tulis delapan tugas, kerjakan satu per satu</p>
-    <video src="https://github.com/ASQAL90/Pungkas/releases/download/v0.1.0/pungkas-0.1.0-demo.mp4" poster="https://asqal90.github.io/Pungkas/shots/papan.jpg" width="1280" height="720" controls preload="metadata" muted playsinline></video>
+    <video src="https://github.com/ASQAL90/Pungkas/releases/download/v0.1.0/pungkas-0.1.0-demo.mp4" poster="https://asqal90.github.io/Pungkas/shots/papan.webp" width="1280" height="720" controls preload="metadata" muted playsinline></video>
     <p>Ceritanya bukan cuma soal saya. Di sekitar saya, rekan-rekan sering bingung saat tugas datang berbarengan. Semua terasa penting dan mendesak, ujung-ujungnya nggak ada yang selesai. Manusia juga nggak bisa multitasking; yang ada cuma pindah-pindah dan kehilangan fokus.</p>
     <p>Pungkas jadi wadah cara saya membagi tugas: matriks Eisenhower untuk memilah prioritas, Pomodoro untuk fokus satu tugas sampai selesai, dan memecah pekerjaan besar jadi bagian kecil. Selama timer jalan, mode Jangan Ganggu Windows menyala otomatis supaya notifikasi nggak memecah perhatian. Delapan catatan tempel, empat kotak prioritas, satu timer — selesai satu, lanjut satu.</p>
     <div class="links">
