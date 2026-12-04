@@ -6,7 +6,8 @@
 <title>ASQAL90 — Pungkas, Ayo Jama'ah!, TileKeeper untuk Windows</title>
 <meta name="description" content="Tiga aplikasi Windows gratis buatan ASQAL90: Pungkas untuk fokus, Ayo Jama'ah! pengingat sholat, dan TileKeeper penata jendela.">
 <meta name="author" content="ASQAL90">
-<meta name="theme-color" content="#0e9f6e">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f1e4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1815">
 <meta name="google-site-verification" content="i3NsQJ2N8DufVGc-igWNEiRKJBK50ZRXl0SnNpSmODY">
 <meta name="msvalidate.01" content="899D379EAA3A9A3836383036AC5D8272">
 <link rel="canonical" href="https://asqal90.github.io/">
@@ -26,30 +27,60 @@
 <meta name="twitter:image" content="https://asqal90.github.io/og-image.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e9f6e'/><text x='50' y='68' font-size='52' font-family='system-ui' font-weight='700' fill='white' text-anchor='middle'>A</text></svg>">
 <style>
-  :root { color-scheme: light dark; --bg:#0b1220; --card:#121d33; --fg:#e9eefb; --muted:#a2b2cd; --accent:#0e9f6e; --link:#0e9f6e; --btn:#0a6b4a; --border:#233350; }
-  @media (prefers-color-scheme: light) { :root { --bg:#f5f8fc; --card:#ffffff; --fg:#0d1a2b; --muted:#4e6076; --border:#dbe4f0; --link:#0a6b4a; --btn:#0a6b4a; } }
+  :root {
+    color-scheme: light dark;
+    --bg:#1b1815; --card:#242019; --fg:#f3ead9; --muted:#b3a893;
+    --border:rgba(243,234,217,.25); --border-strong:rgba(243,234,217,.55);
+    --link:#ff8a73; --btn:#f3ead9; --btn-fg:#1b1815;
+    --hover:rgba(243,234,217,.10); --focus:#ff8a73;
+    --pungkas:#ff8a73; --on-pungkas:#1b1815;
+    --prayer:#7be0b0; --on-prayer:#1b1815;
+    --tilekeeper:#7cc7ff; --on-tilekeeper:#1b1815;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg:#f8f1e4; --card:#fffaf0; --fg:#2b2620; --muted:#6b6254;
+      --border:rgba(43,38,32,.22); --border-strong:rgba(43,38,32,.55);
+      --link:#b3261e; --btn:#2b2620; --btn-fg:#f8f1e4;
+      --hover:rgba(43,38,32,.07); --focus:#b3261e;
+      --pungkas:#b3261e; --on-pungkas:#fff;
+      --prayer:#0f5c47; --on-prayer:#fff;
+      --tilekeeper:#1a4f8c; --on-tilekeeper:#fff;
+    }
+  }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--fg); line-height:1.7; }
   .wrap { max-width: 820px; margin: 0 auto; padding: 56px 20px 64px; }
   h1 { font-size: 2rem; margin: 0 0 10px; letter-spacing: -.02em; }
   .intro { color: var(--muted); margin: 0 0 22px; font-size: 1.05rem; }
-  .btn { display: inline-block; padding: 9px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .93rem; border: 1px solid var(--border); color: var(--fg); background: var(--card); }
-  .btn:hover { border-color: var(--accent); }
-  .btn.primary { background: var(--btn); border-color: var(--btn); color: #fff; }
+  .btn { display: inline-block; padding: 9px 16px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: .93rem; border: 1.2px solid var(--border-strong); color: var(--fg); background: transparent; transition: background-color .12s ease, border-color .12s ease, color .12s ease; }
+  .btn:hover { background: var(--hover); border-color: var(--fg); }
+  .btn.primary { background: var(--btn); border-color: var(--btn); color: var(--btn-fg); }
+  .btn.primary:hover { opacity: .9; }
+  .btn.pungkas { background: var(--pungkas); border-color: var(--pungkas); color: var(--on-pungkas); }
+  .btn.prayer { background: var(--prayer); border-color: var(--prayer); color: var(--on-prayer); }
+  .btn.tilekeeper { background: var(--tilekeeper); border-color: var(--tilekeeper); color: var(--on-tilekeeper); }
+  .btn.pungkas:hover, .btn.prayer:hover, .btn.tilekeeper:hover { opacity: .9; }
   .links { display: flex; gap: 10px; flex-wrap: wrap; }
 
-  article { margin-top: 56px; border-top: 1px solid var(--border); padding-top: 32px; }
+  article { position: relative; margin-top: 56px; border-top: 1px solid var(--border); padding: 32px 0 0 18px; }
+  article::before { content: ""; position: absolute; left: 0; top: 32px; bottom: 0; width: 3px; border-radius: 2px; background: var(--section); }
+  article.pungkas { --section: var(--pungkas); }
+  article.prayer { --section: var(--prayer); }
+  article.tilekeeper { --section: var(--tilekeeper); }
   article h2 { font-size: 1.45rem; margin: 0 0 4px; letter-spacing: -.01em; }
-  .role { color: var(--muted); font-size: .9rem; margin: 0 0 16px; }
+  .role { color: var(--section); font-size: .9rem; font-weight: 600; margin: 0 0 16px; }
   article p { margin: 0 0 14px; }
-  article img, article video { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--border); margin: 18px 0 20px; }
+  article img, article video { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--border); margin: 18px 0 20px; background: var(--card); }
   article .links { margin-top: 18px; }
 
   .contact { margin-top: 56px; border-top: 1px solid var(--border); padding-top: 32px; }
   .contact h2 { font-size: 1.45rem; margin: 0 0 6px; letter-spacing: -.01em; }
   .contact p { margin: 0 0 16px; color: var(--muted); }
   footer { margin-top: 56px; border-top: 1px solid var(--border); padding-top: 24px; color: var(--muted); font-size: .9rem; }
-  a { color: var(--link); }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 </style>
 <script type="application/ld+json">
 {
@@ -148,37 +179,37 @@
     <h1>ASQAL90</h1>
     <p class="intro">Saya buat aplikasi kecil untuk Windows, biasanya karena butuh sendiri. Kalau ternyata kepakai, saya taruh di sini.</p>
     <div class="links">
-      <a class="btn" href="https://github.com/asqal90">GitHub</a>
+      <a class="btn primary" href="https://github.com/asqal90">GitHub</a>
     </div>
   </header>
 
-  <article>
+  <article class="pungkas">
     <h2>Pungkas</h2>
     <p class="role">Papan fokus: tulis delapan tugas, kerjakan satu per satu</p>
     <video src="https://github.com/ASQAL90/Pungkas/releases/download/v0.1.0/pungkas-0.1.0-demo.mp4" poster="https://asqal90.github.io/Pungkas/shots/papan.webp" width="1280" height="720" controls preload="metadata" muted playsinline></video>
     <p>Ceritanya bukan cuma soal saya. Di sekitar saya, rekan-rekan sering bingung saat tugas datang berbarengan. Semua terasa penting dan mendesak, ujung-ujungnya nggak ada yang selesai. Manusia juga nggak bisa multitasking; yang ada cuma pindah-pindah dan kehilangan fokus.</p>
     <p>Pungkas jadi wadah cara saya membagi tugas: matriks Eisenhower untuk memilah prioritas, Pomodoro untuk fokus satu tugas sampai selesai, dan memecah pekerjaan besar jadi bagian kecil. Selama timer jalan, mode Jangan Ganggu Windows menyala otomatis supaya notifikasi nggak memecah perhatian. Delapan catatan tempel, empat kotak prioritas, satu timer — selesai satu, lanjut satu.</p>
     <div class="links">
-      <a class="btn primary" href="https://asqal90.github.io/Pungkas/">Situs Pungkas</a>
+      <a class="btn pungkas" href="https://asqal90.github.io/Pungkas/">Situs Pungkas</a>
       <a class="btn" href="https://github.com/asqal90/Pungkas">Kode</a>
       <a class="btn" href="https://github.com/asqal90/Pungkas/releases/latest">Unduh</a>
     </div>
   </article>
 
-  <article>
+  <article class="prayer">
     <h2>Ayo Jama'ah!</h2>
     <p class="role">Pengingat sholat yang benar-benar menghentikan pekerjaan</p>
     <img src="https://asqal90.github.io/PrayerAutomation/screenshot-main.png" alt="Jadwal sholat harian di Ayo Jama'ah!" width="1462" height="1015" loading="lazy" decoding="async">
     <p>Saya sering menunda sholat karena masih mengerjakan sesuatu. Aplikasi pengingat sholat yang saya coba cuma membunyikan adzan, dan itu gampang diabaikan. Yang saya butuhkan dipaksa berhenti.</p>
     <p>Jadi saya buat sendiri. Ada pengingat teks sebelum waktu sholat, lalu layar Windows dikunci sebentar sampai saya benar-benar berhenti dan berangkat. Di dalamnya juga ada kalender Masehi dan Hijriyah, widget desktop, pemilih lokasi lewat peta, dan jadwal yang dihitung di komputer sendiri tanpa internet.</p>
     <div class="links">
-      <a class="btn primary" href="https://asqal90.github.io/PrayerAutomation/">Situs Ayo Jama'ah!</a>
+      <a class="btn prayer" href="https://asqal90.github.io/PrayerAutomation/">Situs Ayo Jama'ah!</a>
       <a class="btn" href="https://github.com/asqal90/PrayerAutomation">Kode</a>
       <a class="btn" href="https://github.com/asqal90/PrayerAutomation/releases/latest">Unduh</a>
     </div>
   </article>
 
-  <article>
+  <article class="tilekeeper">
     <h2>TileKeeper</h2>
     <p class="role">Menjaga aplikasi tetap jalan dan jendelanya tetap di tempat</p>
     <img src="https://asqal90.github.io/TileKeeper/screenshot-position.png" alt="Pengaturan posisi jendela di TileKeeper" width="497" height="683" loading="lazy" decoding="async">
@@ -186,7 +217,7 @@
     <p>TileKeeper bekerja di latar belakang: aplikasi yang mati dijalankan lagi, jendela yang bergeser dikembalikan ke monitor dan posisi yang sudah dipilih. Posisi bisa diatur per layar dalam grid, dan aplikasi yang sama tetap mendapat tempat yang sama setiap kali dibuka.</p>
     <p>Cocok untuk layar monitoring, ruang kontrol, atau komputer yang dipakai menampilkan banyak aplikasi sekaligus. Awalnya saya buat untuk kebutuhan sendiri, tapi bisa dipakai untuk aplikasi apa pun yang posisinya perlu tetap.</p>
     <div class="links">
-      <a class="btn primary" href="https://asqal90.github.io/TileKeeper/">Situs TileKeeper</a>
+      <a class="btn tilekeeper" href="https://asqal90.github.io/TileKeeper/">Situs TileKeeper</a>
       <a class="btn" href="https://github.com/asqal90/TileKeeper">Kode</a>
       <a class="btn" href="https://github.com/asqal90/TileKeeper/releases/latest">Unduh</a>
     </div>
